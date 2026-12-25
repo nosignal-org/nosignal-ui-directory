@@ -1,0 +1,7 @@
+dist/
+secrets/
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.DS_Store

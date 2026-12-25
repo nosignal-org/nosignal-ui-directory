@@ -1,0 +1,56 @@
+{
+  "id": "overland-night-convoy",
+  "repoRef": "nosignal-org/nosignal-ui-directory",
+  "tier": 1,
+  "license": "MIT",
+  "profile": {
+    "schema": "nosignalmaps.ui-profile.v1",
+    "id": "overland-night-convoy",
+    "name": "Overland Night Convoy",
+    "version": "1.0.0",
+    "author": "NoSignalMaps Community",
+    "description": "Dash-mounted 4x4 rig UI pairing pitch/roll inclinometer, MVUM chips, convoy pins, and true OLED night watch mode.",
+    "baseProfile": "offroad",
+    "layers": {
+      "terrain": true,
+      "trails": true,
+      "imagery": true,
+      "streetzim": true,
+      "marine": false,
+      "ham": false
+    },
+    "tags": ["overland", "4x4", "convoy"],
+    "display": {
+      "defaultTheme": "dim-night",
+      "oledMode": true,
+      "batterySaver": false,
+      "disableBackdropBlur": false
+    },
+    "touch": {
+      "glovedMode": true,
+      "minTargetPx": 56
+    },
+    "tokens": {
+      "accent": "#f97316",
+      "accentContrast": "#140a04",
+      "bgPanel": "#120d0a",
+      "bgElevated": "#1e1510",
+      "border": "#5e3319",
+      "textPrimary": "#f1f5f9",
+      "textMuted": "#cbd5e1",
+      "radiusPx": 12,
+      "fontScale": 1.0
+    },
+    "widgets": [
+      "inclinometer",
+      "mvum_chips",
+      "convoy_toggle",
+      "oled_red_light"
+    ],
+    "defaults": {
+      "landMode": "topo_sun",
+      "convoyPinsVisible": true,
+      "trailCardExpanded": false
+    }
+  }
+}

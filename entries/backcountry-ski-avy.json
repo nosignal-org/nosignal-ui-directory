@@ -1,0 +1,56 @@
+{
+  "id": "backcountry-ski-avy",
+  "repoRef": "nosignal-org/nosignal-ui-directory",
+  "tier": 1,
+  "license": "MIT",
+  "profile": {
+    "schema": "nosignalmaps.ui-profile.v1",
+    "id": "backcountry-ski-avy",
+    "name": "Backcountry Ski & Avy",
+    "version": "1.0.0",
+    "author": "NoSignalMaps Community",
+    "description": "Gloved alpine tourer defaulting to slope-grade avalanche shading, solar aspect scrubber, trail cards, and WMM25 compass.",
+    "baseProfile": "hiking",
+    "layers": {
+      "terrain": true,
+      "trails": true,
+      "imagery": false,
+      "marine": false,
+      "ham": false,
+      "streetzim": false
+    },
+    "tags": ["ski", "avalanche", "hiking"],
+    "display": {
+      "defaultTheme": "dim-night",
+      "oledMode": true,
+      "batterySaver": false,
+      "disableBackdropBlur": false
+    },
+    "touch": {
+      "glovedMode": true,
+      "minTargetPx": 56
+    },
+    "tokens": {
+      "accent": "#38bdf8",
+      "accentContrast": "#08131e",
+      "bgPanel": "#0b1219",
+      "bgElevated": "#13202c",
+      "border": "#2b4761",
+      "textPrimary": "#f1f5f9",
+      "textMuted": "#cbd5e1",
+      "radiusPx": 12,
+      "fontScale": 1.0
+    },
+    "widgets": [
+      "hazard_legend",
+      "trail_card",
+      "solar_shortcut",
+      "compass_wmm25"
+    ],
+    "defaults": {
+      "landMode": "slope_grade",
+      "convoyPinsVisible": false,
+      "trailCardExpanded": false
+    }
+  }
+}

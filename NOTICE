@@ -1,0 +1,12 @@
+NoSignalMaps Community UI Directory
+Copyright 2026 NoSignalMaps & NoSignalMesh Contributors
+
+Repository tooling (`scripts/`, `schema/`, `templates/`, `tests/`, `.github/`)
+is licensed under the Apache License, Version 2.0 (see `LICENSE`).
+
+Community UI profile entries in `entries/*.json` remain owned by their
+respective creators under each entry's declared SPDX license identifier
+(e.g., `MIT`, `Apache-2.0`, `CC-BY-SA-4.0`, `GPL-3.0-only`).
+
+Brand names (`NoSignalMaps`, `NoSignalMesh`) and official logos are
+All Rights Reserved; see `TRADEMARKS.md`.

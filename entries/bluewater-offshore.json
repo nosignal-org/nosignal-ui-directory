@@ -1,0 +1,56 @@
+{
+  "id": "bluewater-offshore",
+  "repoRef": "nosignal-org/nosignal-ui-directory",
+  "tier": 1,
+  "license": "MIT",
+  "profile": {
+    "schema": "nosignalmaps.ui-profile.v1",
+    "id": "bluewater-offshore",
+    "name": "Bluewater Offshore",
+    "version": "1.0.0",
+    "author": "NoSignalMaps Community",
+    "description": "Wet-hand helm deck tuned for deep drop-offs with S-102 bathymetry, VHF Ch.16 shortcut, WMM25 compass, and red-light night watch.",
+    "baseProfile": "marine",
+    "marinePreset": "deep_dropoff",
+    "layers": {
+      "marine": true,
+      "terrain": false,
+      "trails": false,
+      "imagery": false,
+      "ham": false,
+      "streetzim": false
+    },
+    "tags": ["marine", "offshore", "helm"],
+    "display": {
+      "defaultTheme": "dim-night",
+      "oledMode": true,
+      "batterySaver": false,
+      "disableBackdropBlur": false
+    },
+    "touch": {
+      "glovedMode": true,
+      "minTargetPx": 56
+    },
+    "tokens": {
+      "accent": "#06b6d4",
+      "accentContrast": "#041318",
+      "bgPanel": "#08131a",
+      "bgElevated": "#0f222d",
+      "border": "#1c4d63",
+      "textPrimary": "#f1f5f9",
+      "textMuted": "#cbd5e1",
+      "radiusPx": 12,
+      "fontScale": 1.0
+    },
+    "widgets": [
+      "marine_depth_card",
+      "vhf_ch16_shortcut",
+      "compass_wmm25",
+      "oled_red_light"
+    ],
+    "defaults": {
+      "convoyPinsVisible": false,
+      "trailCardExpanded": false
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "nosignalmaps.ui-profile.v1",
+  "id": "my-custom-ui",
+  "name": "My Custom UI",
+  "version": "1.0.0",
+  "author": "yourhandle",
+  "description": "Custom declarative NoSignalMaps UI profile — safe, offline-ready, shareable via GitHub or QR.",
+  "baseProfile": "offroad",
+  "tags": ["overland", "custom"],
+  "layers": {
+    "terrain": true,
+    "trails": true,
+    "imagery": true,
+    "marine": false,
+    "ham": false,
+    "streetzim": true
+  },
+  "display": {
+    "defaultTheme": "dim-night",
+    "oledMode": true,
+    "batterySaver": false,
+    "disableBackdropBlur": false
+  },
+  "touch": {
+    "glovedMode": true,
+    "minTargetPx": 56
+  },
+  "tokens": {
+    "accent": "#f59e0b",
+    "accentContrast": "#0b0f14",
+    "bgPanel": "#12100b",
+    "bgElevated": "#1e1911",
+    "border": "#5c4516",
+    "textPrimary": "#f1f5f9",
+    "textMuted": "#cbd5e1",
+    "radiusPx": 12,
+    "fontScale": 1.0
+  },
+  "widgets": [
+    "inclinometer",
+    "mvum_chips",
+    "convoy_toggle",
+    "oled_red_light"
+  ],
+  "defaults": {
+    "landMode": "topo_sun",
+    "convoyPinsVisible": false,
+    "trailCardExpanded": false
+  }
+}

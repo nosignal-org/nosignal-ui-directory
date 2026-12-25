@@ -1,0 +1,56 @@
+{
+  "id": "bush-pilot-vfr",
+  "repoRef": "nosignal-org/nosignal-ui-directory",
+  "tier": 1,
+  "license": "MIT",
+  "profile": {
+    "schema": "nosignalmaps.ui-profile.v1",
+    "id": "bush-pilot-vfr",
+    "name": "Bush Pilot VFR",
+    "version": "1.0.0",
+    "author": "NoSignalMaps Community",
+    "description": "Elevation-band cockpit view with attitude inclinometer, RF LOS shortcut, WMM25 heading compass, and offline cache pill.",
+    "baseProfile": "ham",
+    "layers": {
+      "terrain": true,
+      "imagery": true,
+      "trails": false,
+      "marine": false,
+      "ham": true,
+      "streetzim": false
+    },
+    "tags": ["aviation", "vfr", "ham"],
+    "display": {
+      "defaultTheme": "dim-night",
+      "oledMode": true,
+      "batterySaver": false,
+      "disableBackdropBlur": false
+    },
+    "touch": {
+      "glovedMode": true,
+      "minTargetPx": 56
+    },
+    "tokens": {
+      "accent": "#eab308",
+      "accentContrast": "#141002",
+      "bgPanel": "#12120c",
+      "bgElevated": "#1d1c13",
+      "border": "#574e18",
+      "textPrimary": "#f1f5f9",
+      "textMuted": "#cbd5e1",
+      "radiusPx": 12,
+      "fontScale": 1.0
+    },
+    "widgets": [
+      "inclinometer",
+      "rf_los_shortcut",
+      "compass_wmm25",
+      "cache_pill"
+    ],
+    "defaults": {
+      "landMode": "elev_band",
+      "convoyPinsVisible": false,
+      "trailCardExpanded": false
+    }
+  }
+}

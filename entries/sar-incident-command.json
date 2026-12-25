@@ -1,0 +1,56 @@
+{
+  "id": "sar-incident-command",
+  "repoRef": "nosignal-org/nosignal-ui-directory",
+  "tier": 1,
+  "license": "MIT",
+  "profile": {
+    "schema": "nosignalmaps.ui-profile.v1",
+    "id": "sar-incident-command",
+    "name": "SAR Incident Command",
+    "version": "1.0.0",
+    "author": "NoSignalMaps Community",
+    "description": "High-visibility amber search & rescue deck with convoy tracking, inclinometer, RF LOS shortcut, and full satellite/street/trail layers.",
+    "baseProfile": "tactical",
+    "layers": {
+      "terrain": true,
+      "trails": true,
+      "imagery": true,
+      "streetzim": true,
+      "ham": true,
+      "marine": false
+    },
+    "tags": ["sar", "team", "tactical"],
+    "display": {
+      "defaultTheme": "dim-night",
+      "oledMode": true,
+      "batterySaver": false,
+      "disableBackdropBlur": false
+    },
+    "touch": {
+      "glovedMode": true,
+      "minTargetPx": 56
+    },
+    "tokens": {
+      "accent": "#f59e0b",
+      "accentContrast": "#0b0f14",
+      "bgPanel": "#12110d",
+      "bgElevated": "#1d1a12",
+      "border": "#5c4516",
+      "textPrimary": "#f1f5f9",
+      "textMuted": "#cbd5e1",
+      "radiusPx": 12,
+      "fontScale": 1.0
+    },
+    "widgets": [
+      "inclinometer",
+      "convoy_toggle",
+      "rf_los_shortcut",
+      "oled_red_light"
+    ],
+    "defaults": {
+      "landMode": "topo_sun",
+      "convoyPinsVisible": true,
+      "trailCardExpanded": false
+    }
+  }
+}

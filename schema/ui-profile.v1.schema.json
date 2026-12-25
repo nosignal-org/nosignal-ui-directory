@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui.nosignalmaps.com/schema/ui-profile.v1.schema.json",
+  "title": "NoSignalMaps Declarative UI Profile (v1)",
+  "description": "Strict air-gapped declarative UI profile schema for nosignalmaps.ui-profile.v1 and openmapzim.ui-profile.v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "display",
+    "touch",
+    "tokens",
+    "widgets"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "nosignalmaps.ui-profile.v1",
+        "openmapzim.ui-profile.v1"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,47}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "baseProfile": {
+      "enum": [
+        "hiking",
+        "offroad",
+        "ham",
+        "marine",
+        "tactical"
+      ]
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "terrain": { "type": "boolean" },
+        "trails": { "type": "boolean" },
+        "imagery": { "type": "boolean" },
+        "marine": { "type": "boolean" },
+        "ham": { "type": "boolean" },
+        "streetzim": { "type": "boolean" }
+      }
+    },
+    "marinePreset": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$"
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]{1,24}$"
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultTheme",
+        "oledMode",
+        "batterySaver",
+        "disableBackdropBlur"
+      ],
+      "properties": {
+        "defaultTheme": {
+          "enum": ["day", "dim-night", "red-light"]
+        },
+        "oledMode": { "type": "boolean" },
+        "batterySaver": { "type": "boolean" },
+        "disableBackdropBlur": { "type": "boolean" }
+      }
+    },
+    "touch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["glovedMode", "minTargetPx"],
+      "properties": {
+        "glovedMode": { "type": "boolean" },
+        "minTargetPx": {
+          "type": "number",
+          "minimum": 44,
+          "maximum": 96
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accent",
+        "accentContrast",
+        "bgPanel",
+        "bgElevated",
+        "border",
+        "textPrimary",
+        "textMuted",
+        "radiusPx",
+        "fontScale"
+      ],
+      "properties": {
+        "accent": { "$ref": "#/$defs/hexColor" },
+        "accentContrast": { "$ref": "#/$defs/hexColor" },
+        "bgPanel": { "$ref": "#/$defs/hexColor" },
+        "bgElevated": { "$ref": "#/$defs/hexColor" },
+        "border": { "$ref": "#/$defs/hexColor" },
+        "textPrimary": { "$ref": "#/$defs/hexColor" },
+        "textMuted": { "$ref": "#/$defs/hexColor" },
+        "radiusPx": { "type": "number", "minimum": 0, "maximum": 24 },
+        "fontScale": { "type": "number", "minimum": 0.85, "maximum": 1.35 }
+      }
+    },
+    "palettes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trailDifficulty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["easy", "moderate", "hard", "extreme"],
+          "properties": {
+            "easy": { "$ref": "#/$defs/hexColor" },
+            "moderate": { "$ref": "#/$defs/hexColor" },
+            "hard": { "$ref": "#/$defs/hexColor" },
+            "extreme": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "slopeHazard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["low", "moderate", "elevated", "high", "extreme"],
+          "properties": {
+            "low": { "$ref": "#/$defs/hexColor" },
+            "moderate": { "$ref": "#/$defs/hexColor" },
+            "elevated": { "$ref": "#/$defs/hexColor" },
+            "high": { "$ref": "#/$defs/hexColor" },
+            "extreme": { "$ref": "#/$defs/hexColor" }
+          }
+        }
+      }
+    },
+    "widgets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "inclinometer",
+          "mvum_chips",
+          "convoy_toggle",
+          "rf_los_shortcut",
+          "oled_red_light",
+          "trail_card",
+          "hazard_legend",
+          "solar_shortcut",
+          "cache_pill",
+          "oled_battery_saver",
+          "marine_depth_card",
+          "vhf_ch16_shortcut",
+          "compass_wmm25"
+        ]
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "landMode": {
+          "enum": ["topo_sun", "slope_grade", "elev_band", "lidar_mono"]
+        },
+        "mvumFilter": {
+          "enum": ["all", "4x4", "high_clearance", "moto", "open_now"]
+        },
+        "castShadows": { "type": "boolean" },
+        "convoyPinsVisible": { "type": "boolean" },
+        "trailCardExpanded": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    }
+  }
+}
